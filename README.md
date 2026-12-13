@@ -29,7 +29,7 @@ npm install
 npm run dev      # http://localhost:5178
 npm run build    # dist/ に出力
 ```
-`main` ブランチに push すると GitHub Actions で GitHub Pages に公開されます。
+GitHub Pages で公開する場合は、リポジトリを公開設定にして Settings > Pages で「GitHub Actions」を選び、Actions タブから「Deploy to GitHub Pages」を実行してください。
 
 ## 素材・クレジット
 - HDRI・テクスチャ・3Dモデル：Poly Haven（CC0）/ ambientCG（CC0）— **Powered by Poly Haven**。一覧は [`public/assets/CREDITS_ALL.txt`](public/assets/CREDITS_ALL.txt)

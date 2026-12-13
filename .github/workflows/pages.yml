@@ -1,7 +1,6 @@
 name: Deploy to GitHub Pages
+# リポジトリを公開して Settings > Pages で "GitHub Actions" を選んだら、push トリガーを有効にしてください
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
