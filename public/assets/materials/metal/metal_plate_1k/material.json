@@ -1,0 +1,18 @@
+{
+ "asset": "polyhaven:metal_plate",
+ "maps": {
+  "color": "metal_plate_diff_1k.jpg",
+  "normal": "metal_plate_nor_gl_1k.jpg",
+  "roughness": "metal_plate_rough_1k.jpg",
+  "arm": "metal_plate_arm_1k.jpg",
+  "ao": "metal_plate_ao_1k.jpg",
+  "displacement": "metal_plate_disp_1k.jpg",
+  "metalness": "metal_plate_metal_1k.jpg"
+ },
+ "normal": "OpenGL (Y+)",
+ "tile_size_m": [
+  0.5,
+  0.5
+ ],
+ "credit": "Powered by Poly Haven (polyhaven.com), CC0"
+}

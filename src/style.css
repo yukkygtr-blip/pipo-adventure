@@ -1,0 +1,44 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic UI", system-ui, sans-serif; color: #fff; user-select: none; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.hidden { display: none !important; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; }
+.hud-left { position: absolute; top: 18px; left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.hud-right { position: absolute; top: 18px; right: 24px; text-align: right; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+#stage-name { font-size: 16px; opacity: .9; font-weight: 700; }
+#timer { font-size: 26px; font-weight: 800; letter-spacing: 1px; }
+#hearts { display: flex; gap: 6px; }
+.heart { width: 30px; height: 28px; background: radial-gradient(circle at 35% 30%, #ff9fb0, #ff3b5c 55%, #b3112e); clip-path: path("M15 27 C15 27 1 18 1 9 C1 4 5 1 9 1 C12 1 14 3 15 5 C16 3 18 1 21 1 C25 1 29 4 29 9 C29 18 15 27 15 27 Z"); filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+.heart.empty { background: rgba(255,255,255,.25); }
+.counter { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 800; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+.gear-icon { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle, #fff6c2 0 18%, #ffcf2e 20% 55%, #b98500 57% 62%, transparent 64%), conic-gradient(#ffcf2e 0 10%, transparent 10% 15%, #ffcf2e 15% 25%, transparent 25% 30%, #ffcf2e 30% 40%, transparent 40% 45%, #ffcf2e 45% 55%, transparent 55% 60%, #ffcf2e 60% 70%, transparent 70% 75%, #ffcf2e 75% 85%, transparent 85% 90%, #ffcf2e 90%); }
+.chip-icon { width: 24px; height: 24px; background: linear-gradient(135deg, #7ff6ff, #2b7cff); transform: rotate(45deg); border-radius: 4px; box-shadow: 0 0 10px #5cf; }
+#toast { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); font-size: 38px; font-weight: 900; text-shadow: 0 3px 12px rgba(0,0,0,.6); opacity: 0; transition: opacity .3s; white-space: nowrap; }
+#toast.show { opacity: 1; }
+
+.screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: radial-gradient(ellipse at center, rgba(10,30,60,.55), rgba(0,0,10,.85)); }
+#title { justify-content: space-between; padding: 4vh 0 5vh; background: linear-gradient(180deg, rgba(10,40,90,.55) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(5,15,40,.85) 78%); }
+#title .bottom { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.logo { text-align: center; margin-bottom: 10px; }
+.logo h1 { font-size: 84px; font-weight: 900; letter-spacing: 4px; color: #fff; text-shadow: 0 6px 0 #1f5fbf, 0 12px 24px rgba(0,0,0,.5); }
+.logo h1 span { color: #ffd23a; text-shadow: 0 6px 0 #c47b00, 0 12px 24px rgba(0,0,0,.5); }
+.logo-sub { font-size: 22px; font-weight: 700; letter-spacing: 6px; opacity: .9; }
+#stage-select { display: flex; gap: 18px; }
+.stage-card { width: 220px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.3); cursor: pointer; transition: transform .15s, background .15s; text-align: center; pointer-events: auto; color: #fff; font: inherit; }
+.stage-card:hover, .stage-card:focus { transform: translateY(-4px) scale(1.03); background: rgba(255,255,255,.22); outline: none; border-color: #ffd23a; }
+.stage-card .num { font-size: 14px; letter-spacing: 3px; opacity: .8; }
+.stage-card .name { font-size: 22px; font-weight: 900; margin: 6px 0; }
+.stage-card .best { font-size: 13px; opacity: .85; }
+.stage-card.locked { opacity: .45; cursor: not-allowed; }
+.howto { font-size: 15px; text-align: center; line-height: 1.8; opacity: .9; background: rgba(0,0,0,.25); padding: 10px 22px; border-radius: 12px; }
+.quality { font-size: 14px; }
+.qbtn, .screen button:not(.stage-card) { font: inherit; font-weight: 800; color: #fff; background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.35); border-radius: 999px; padding: 8px 22px; cursor: pointer; }
+.qbtn.active { background: #ffd23a; color: #222; border-color: #ffd23a; }
+.screen button:not(.stage-card):hover { background: rgba(255,255,255,.3); }
+.screen h2 { font-size: 54px; font-weight: 900; text-shadow: 0 5px 0 #1f5fbf; }
+#clear h2 { color: #ffd23a; text-shadow: 0 5px 0 #c47b00, 0 10px 30px rgba(0,0,0,.5); }
+#clear-stats { font-size: 22px; line-height: 1.8; text-align: center; }
+.credit { position: absolute; bottom: 6px; font-size: 12px; opacity: .7; }
+.spinner { width: 56px; height: 56px; border-radius: 50%; border: 6px solid rgba(255,255,255,.2); border-top-color: #ffd23a; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

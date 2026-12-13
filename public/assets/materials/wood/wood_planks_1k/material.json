@@ -1,0 +1,17 @@
+{
+ "asset": "polyhaven:wood_planks",
+ "maps": {
+  "color": "wood_planks_diff_1k.jpg",
+  "normal": "wood_planks_nor_gl_1k.jpg",
+  "roughness": "wood_planks_rough_1k.jpg",
+  "arm": "wood_planks_arm_1k.jpg",
+  "ao": "wood_planks_ao_1k.jpg",
+  "displacement": "wood_planks_disp_1k.jpg"
+ },
+ "normal": "OpenGL (Y+)",
+ "tile_size_m": [
+  1.5,
+  1.5
+ ],
+ "credit": "Powered by Poly Haven (polyhaven.com), CC0"
+}
