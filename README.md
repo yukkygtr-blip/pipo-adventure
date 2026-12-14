@@ -3,6 +3,8 @@
 まるくてかわいいオリジナルロボット「PIPO（ピポ）」が主人公の、ブラウザで遊べる3Dアクションゲームです。
 Three.js（WebGL）製。Poly Haven / ambientCG のフォトリアルなCC0素材（HDRI・PBRテクスチャ・3Dスキャンモデル）で描画しています。
 
+**▶ ブラウザで遊ぶ：** https://yukkygtr-blip.github.io/pipo-adventure/
+
 ## ステージ（各 約5分）
 | # | ステージ | 見どころ |
 |---|---|---|
