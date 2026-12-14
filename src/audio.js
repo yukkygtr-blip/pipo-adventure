@@ -14,7 +14,7 @@ export class Audio {
   }
   playBGM(n) {
     this.stopBGM();
-    this.bgm = new window.Audio(`./assets/audio/bgm${n}.ogg`);
+    this.bgm = new window.Audio(`./assets/audio/bgm${n}.mp3`);
     this.bgm.loop = true; this.bgm.volume = 0.45;
     this.bgm.play().catch(() => {});
   }

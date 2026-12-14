@@ -77,13 +77,31 @@ export function pbr(name, opts = {}) {
   return mat;
 }
 
+// Artifact builds (VITE_PACKED=1) ship .glb/.hdr as base64 text, since that host serves only web file types.
+const PACKED = import.meta.env.VITE_PACKED === '1';
+async function fetchBin(path) {
+  if (!PACKED) {
+    const r = await fetch(path);
+    if (!r.ok) throw new Error(`${path}: ${r.status}`);
+    return r.arrayBuffer();
+  }
+  const r = await fetch(path + '.b64.txt');
+  if (!r.ok) throw new Error(`${path}: ${r.status}`);
+  const txt = (await r.text()).trim();
+  if (Uint8Array.fromBase64) return Uint8Array.fromBase64(txt).buffer;
+  const bin = atob(txt);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out.buffer;
+}
+
 const gltfCache = new Map();
 export function loadModel(key) {
   if (!gltfCache.has(key)) {
-    gltfCache.set(key, new Promise((res, rej) => gltfLoader.load(BASE + MODELS[key], (g) => {
+    gltfCache.set(key, fetchBin(BASE + MODELS[key]).then((buf) => new Promise((res, rej) => gltfLoader.parse(buf, BASE + 'models/', (g) => {
       g.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
       res(g.scene);
-    }, undefined, rej)));
+    }, rej))));
   }
   return gltfCache.get(key);
 }
@@ -94,8 +112,16 @@ export async function preloadModels(keys) {
   return out;
 }
 
-export function loadHDR(key) {
-  return new Promise((res, rej) => hdrLoader.load(BASE + HDRIS[key], (t) => { t.mapping = THREE.EquirectangularReflectionMapping; res(t); }, undefined, rej));
+export async function loadHDR(key) {
+  const d = hdrLoader.parse(await fetchBin(BASE + HDRIS[key]));
+  const t = new THREE.DataTexture(d.data, d.width, d.height, THREE.RGBAFormat, d.type);
+  t.colorSpace = THREE.LinearSRGBColorSpace;
+  t.minFilter = t.magFilter = THREE.LinearFilter;
+  t.generateMipmaps = false;
+  t.flipY = true;
+  t.mapping = THREE.EquirectangularReflectionMapping;
+  t.needsUpdate = true;
+  return t;
 }
 
 /** Box geometry whose UVs are in metres so tiling textures keep real-world scale. */
